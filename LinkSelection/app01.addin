@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<RevitAddIns>
+
+	<AddIn Type="Application">
+
+		<Name>Link Selection</Name>
+
+		<FullClassName>LinkSelection.RevitCommands.MainApp</FullClassName>
+
+		<Text>Link Selection</Text>
+
+		<Description>Create section box on linked elements</Description>
+
+		<VisibilityMode>AlwaysVisible</VisibilityMode>
+
+		<Assembly>LinkSelection.dll</Assembly>
+
+		<AddInId>
+			823756AF-3292-4B74-835D-8E4949F09128		
+		</AddInId>
+
+		<VendorId>EsraaSalah</VendorId>
+
+		<VendorDescription>Esraa Salah, BIM Engineer, Revit Developer</VendorDescription>
+
+	</AddIn>
+
+</RevitAddIns>

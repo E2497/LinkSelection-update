@@ -1,0 +1,68 @@
+﻿<Window x:Class="LinkSelection.View.Find_ID_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LinkSelection.View"
+        xmlns:validation="clr-namespace:LinkSelection.Validation"
+        
+    mc:Ignorable="d"
+        Title="ElementID" Height="175" Width="250" Style="{DynamicResource CustomWindowStyle}" >
+
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Reference the resource dictionary where your styles/templates are defined -->
+                <ResourceDictionary Source="pack://application:,,,/LinkSelection;component/View/Themes/ColourDictionaries/GreyTheme.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/LinkSelection;component/View/Themes/ControlColours.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/LinkSelection;component/View/Themes/Controls.xaml"/>
+
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+
+    <StackPanel>
+        <TextBlock Text="Enter Element ID" Width="240" Margin="5"
+           />
+
+        <TextBox Name="txtId"
+         Width="100"
+         MaxLength="50"
+         Height="20"
+         Margin="5">
+            <TextBox.Text>
+                <Binding Path="ID" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validation:ValidationID />
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ComboBox Width="200"
+          Margin="10"
+          ItemsSource="{Binding links}"
+          SelectedItem="{Binding SelectedLink, Mode=TwoWay}" />
+        <Button Content="Search"
+        Command="{Binding DoneCommand}"
+        
+        Width="100"
+        Height="30"
+        Margin="10">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Style.Triggers>
+
+                        <DataTrigger Binding="{Binding ElementName=txtId, Path=(Validation.HasError)}" Value="True">
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+
+
+    </StackPanel>
+</Window>
