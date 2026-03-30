@@ -72,7 +72,7 @@ public class FindWithIDViewModel : INotifyPropertyChanged
 
     public void DoneCommandExcute()
     {
-        FindWithID.CollectLinkedElements(ID, "IP-INF-076-0000-STC-DDE-EL-A00-0101001_RVT");
+        FindWithID.CollectLinkedElements(ID, selectedLink);
     }
     public void CommandX()
     {

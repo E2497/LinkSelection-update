@@ -56,7 +56,7 @@ namespace LinkSelection.RevitCommands.Commands
         /// </summary>
         /// <param name="ID"> ID of Linked element</param>
         public static void CollectLinkedElements(string ID,string linkName)
-        {
+        {   
             //select all links in the document
             try
             {
@@ -74,7 +74,11 @@ namespace LinkSelection.RevitCommands.Commands
 
                 foreach (RevitLinkInstance linkInstance in linkCollector)
                 {
+                    
+                    RevitLinkType linkType = doc.GetElement(linkInstance.GetTypeId()) as RevitLinkType;
 
+                    // Get the name from the RevitLinkType
+                    string name = linkType.Name;
                     // Get the linked document
                     Document linkDoc = linkInstance.GetLinkDocument();
                     //Skip unloaded links
@@ -83,6 +87,7 @@ namespace LinkSelection.RevitCommands.Commands
                         // Collect all elements in the linked document
                         FilteredElementCollector linkedDocCollector = new FilteredElementCollector(linkDoc)
                             .WhereElementIsNotElementType(); // Exclude element types
+                        TaskDialog.Show("Debug", $"Link Name: {linkDoc.Title}\n" + $"Active Document: {linkName}\n" + $"ID to find: {ID}");
                         if (linkDoc.Title == linkName)
                         {
                             foreach (Element linkedElement in linkedDocCollector)
@@ -122,12 +127,16 @@ namespace LinkSelection.RevitCommands.Commands
             }
         }
         public static List<string> GetAllRevitLinkNames()
-        {
-            return new FilteredElementCollector(doc)
-                .OfClass(typeof(RevitLinkType))
-                .Cast<RevitLinkType>()
-                .Select(linkType => linkType.Name)
-                .ToList();
+        {  List<string> linkNames = new List<string>();
+            FilteredElementCollector linkCollector = new FilteredElementCollector(doc)
+               .OfClass(typeof(RevitLinkInstance));
+
+            foreach (RevitLinkInstance linkInstance in linkCollector)
+            {
+                Document linkDoc = linkInstance.GetLinkDocument();
+               linkNames.Add( linkDoc.Title);
+            }
+            return linkNames;
         }
 
 

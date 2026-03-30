@@ -43,7 +43,7 @@
         <ComboBox Width="200"
           Margin="10"
           ItemsSource="{Binding links}"
-          SelectedItem="{Binding SelectedLink, Mode=TwoWay}" />
+          SelectedItem="{Binding selectedLink, Mode=TwoWay}" />
         <Button Content="Search"
         Command="{Binding DoneCommand}"
         
